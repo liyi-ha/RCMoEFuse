@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
+*.npz
+cddfuse/
+data/
+models/
+MSRS_train/
+MSRS_masks_train/
+test_img/
+test_result/
