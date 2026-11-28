@@ -18,7 +18,15 @@ RCMoEFuse uses the same spatial partition for a registered infrared and visible 
 
 ### Adaptive expert selection
 
-The router scores each expert independently as $m_{r,k}=\mathrm{sigmoid}(z_{r,k}/\tau)$, where $\tau$ is a shared temperature. At inference, the default is $\tau=0.3$. For each region, the router ranks experts by score and counts how many are needed to reach 80% of the total score. It then limits the selection to one to three experts and combines their outputs using their scores.
+For each region $r$, the router in the paper assigns expert $k$ an independent score from its logit $z_{r,k}$.
+
+$$
+m_{r,k}=\mathrm{sigmoid}\left(\frac{z_{r,k}}{\tau\tau_k}\right), \quad \tau_k=\exp(\xi_k).
+$$
+
+Each expert learns its own temperature $\tau_k$, shared across regions. The global temperature $\tau$ is shared by all experts and annealed during training. At inference, the router retains the learned expert temperatures and sets the global temperature to $0.3$.
+
+Within each region, the router ranks the five scores and finds the smallest number of experts whose cumulative score reaches 80% of the total. It clips that count to the range 1–3 and combines the selected experts' outputs using their scores. When the three-expert cap applies, the selected scores can cover less than 80% of the total.
 
 ## 🖼️ Qualitative comparisons
 
